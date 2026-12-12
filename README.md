@@ -167,3 +167,15 @@ memclean/
 
 - 感谢 [`github.com/egoist/mygo`](https://github.com/egoist/mygo)（`v0.10.0`）提供的纯 Go 原生 Direct3D 11 桌面 UI、系统托盘与全局快捷键基础设施。
 - 感谢 [`golang.org/x/sys`](https://pkg.go.dev/golang.org/x/sys)（`v0.48.0`）提供的 Windows 系统调用封装支持。
+
+---
+
+## 自动发布 Release
+
+仓库已配置 GitHub Actions CI（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）与自动发布工作流（[`.github/workflows/release.yml`](.github/workflows/release.yml)）。推送形如 `v0.1.0` 的版本标签（或在 Actions 页面手动触发 `Release` 工作流）后，将自动在 `windows-latest` 上运行全量 `go vet` / `go test`、构建零 CGO 生产可执行文件，并发布包含 `memclean-windows-amd64.exe`、便携压缩包与 `SHA256SUMS.txt` 的 GitHub Release。
+
+---
+
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Windows (amd64, CGO_ENABLED=0)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      CGO_ENABLED: "0"
+      GOTOOLCHAIN: auto
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run unit tests
+        run: go test -count=1 ./...
+
+      - name: Build production binary check
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          go build -trimpath `
+            -tags mygo_nowebview,mygo_nodownload,mygo_noinspector `
+            -ldflags "-s -w -H=windowsgui -X github.com/egoist/mygo.production=1 -X main.version=0.1.0-ci" `
+            -o dist/memclean.exe ./cmd/memclean
+          Get-Item dist/memclean.exe | Select-Object Name, Length
