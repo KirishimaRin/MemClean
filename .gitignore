@@ -1,0 +1,23 @@
+# Local handoff, docs & scratch notes
+HANDOFF.MD
+docs/
+
+# Build outputs & Go test binaries
+dist/
+*.exe
+*.test
+*.out
+*.log
+*.bak
+.tmp/
+
+# Keep embedded Windows resource (.syso) tracked so `go build ./cmd/memclean`
+# embeds MemClean's icon, manifest, and VERSIONINFO out of the box.
+!cmd/memclean/rsrc_windows_amd64.syso
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
